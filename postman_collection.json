@@ -1,0 +1,186 @@
+{
+    "info": {
+        "_postman_id": "event-tracker-collection",
+        "name": "Event Tracker API",
+        "description": "API collection for testing Event Tracker microservice",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [{
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/health",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["health"]
+                },
+                "description": "Check if the API service is healthy"
+            },
+            "response": []
+        },
+        {
+            "name": "Create Activity - Valid Request",
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"userId\": \"a1b2c3d4-e5f6-7890-1234-567890abcdef\",\n  \"eventType\": \"user_login\",\n  \"timestamp\": \"2023-10-27T10:00:00Z\",\n  \"payload\": {\n    \"ipAddress\": \"192.168.1.1\",\n    \"device\": \"desktop\",\n    \"browser\": \"Chrome\"\n  }\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/activities",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["api", "v1", "activities"]
+                },
+                "description": "Create a new activity with valid data"
+            },
+            "response": []
+        },
+        {
+            "name": "Create Activity - Missing userId",
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"eventType\": \"user_login\",\n  \"timestamp\": \"2023-10-27T10:00:00Z\",\n  \"payload\": {\n    \"device\": \"desktop\"\n  }\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/activities",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["api", "v1", "activities"]
+                },
+                "description": "Create activity with missing userId (should return 400)"
+            },
+            "response": []
+        },
+        {
+            "name": "Create Activity - Invalid Timestamp",
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"userId\": \"user-123\",\n  \"eventType\": \"user_login\",\n  \"timestamp\": \"not-a-date\",\n  \"payload\": {\n    \"device\": \"desktop\"\n  }\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/activities",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["api", "v1", "activities"]
+                },
+                "description": "Create activity with invalid timestamp (should return 400)"
+            },
+            "response": []
+        },
+        {
+            "name": "Create Activity - Non-Object Payload",
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"userId\": \"user-123\",\n  \"eventType\": \"user_login\",\n  \"timestamp\": \"2023-10-27T10:00:00Z\",\n  \"payload\": \"not-an-object\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/activities",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["api", "v1", "activities"]
+                },
+                "description": "Create activity with invalid payload type (should return 400)"
+            },
+            "response": []
+        },
+        {
+            "name": "Create Activity - User Logout",
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"userId\": \"user-456\",\n  \"eventType\": \"user_logout\",\n  \"timestamp\": \"2023-10-27T11:30:00Z\",\n  \"payload\": {\n    \"session_duration_seconds\": 3600\n  }\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/activities",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["api", "v1", "activities"]
+                },
+                "description": "Create a user_logout activity"
+            },
+            "response": []
+        },
+        {
+            "name": "Create Activity - Page View",
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"userId\": \"user-789\",\n  \"eventType\": \"page_view\",\n  \"timestamp\": \"2023-10-27T12:00:00Z\",\n  \"payload\": {\n    \"page_url\": \"/dashboard\",\n    \"referrer\": \"/home\",\n    \"time_on_page_ms\": 5000\n  }\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/activities",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["api", "v1", "activities"]
+                },
+                "description": "Create a page_view activity"
+            },
+            "response": []
+        },
+        {
+            "name": "Create Activity - Purchase",
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"userId\": \"user-999\",\n  \"eventType\": \"purchase_completed\",\n  \"timestamp\": \"2023-10-27T13:45:00Z\",\n  \"payload\": {\n    \"order_id\": \"ORD-123456\",\n    \"amount\": 99.99,\n    \"currency\": \"USD\",\n    \"items\": [\n      {\n        \"product_id\": \"PROD-001\",\n        \"quantity\": 2,\n        \"price\": 49.99\n      }\n    ]\n  }\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/v1/activities",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["api", "v1", "activities"]
+                },
+                "description": "Create a purchase_completed activity"
+            },
+            "response": []
+        }
+    ]
+}
